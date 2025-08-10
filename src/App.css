@@ -1,38 +1,78 @@
+/* Styles the main app container: layout, font, and color theme */
 .App {
+  padding-top: 10px;
   text-align: center;
+  justify-content: center; /* Horizontally center */
+  align-items: flex-end; /* Align to the bottom of the screen */
+  font-family: Arial, sans-serif;
+  background: black;
+  color: red;
+  padding-bottom: 100px;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+/* Container that holds all Pokémon cards in a flexible grid layout */
+.pokemon-container {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+/* Styles the search input bar */
+.SearchBar {
+  width: 50%;
+  height: 30px;
+  border-color: red;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+/* Styles the (optional) search button */
+.SearchButton {
+  height: 35px;
+  width: 70px;
+  border-color: red;
+}
+
+/* Creates a spinning Pokéball loader for use while fetching data */
+.pokeball-loader {
+  width: 60px;
+  height: 60px;
+  left: 50%; /* Center horizontally */
+  transform: translateX(-50%); /* Offset by half the width to truly center */
+  background: linear-gradient(to top, red 50%, white 50%); /* Red top, white bottom */
+  border: 4px solid black;
+  border-radius: 50%;
+  position: relative;
+  animation: spin 1s linear infinite;
+}
+
+/* Horizontal black band across the middle of the Pokéball */
+.pokeball-loader::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: black;
+  transform: translateY(-50%);
+}
+
+/* White center button with black border on the Pokéball */
+.pokeball-loader::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 15px;
+  height: 15px;
+  background: white;
+  border: 6px solid black;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+}
+
+/* Spin animation for the Pokéball loader */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
